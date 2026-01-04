@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Trekker Blog</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+    <link rel="stylesheet" href="../css/blog.css" />
+  </head>
+  <body>
+    <!-- Header/Navigation -->
+    <header id="header">
+      <div class="container">
+        <nav class="navbar">
+          <a href="#" class="logo">
+            <i class="fas fa-rocket"></i> TECH TREKKER
+          </a>
+
+          <!-- Desktop Navigation -->
+          <div class="desktop-nav">
+            <div class="nav-links">
+              <a href="landingpage.html"><i class="fas fa-home"></i> Home</a>
+              <a href="features.html"><i class="fas fa-star"></i> Features</a>
+              <a href="aboutus.html"><i class="fas fa-info-circle"></i> About Us</a>
+              <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+              <a href="admin-dashboard.html" id="desktop-admin-dashboard-btn" style="display: none">
+                <i class="fas fa-tachometer-alt"></i> Admin Dashboard
+              </a>
+            </div>
+          </div>
+          
+          <div class="auth-buttons" id="auth-buttons">
+            <button class="btn btn-outline" id="login-btn">Login</button>
+            <button class="btn btn-primary" id="signup-btn">Sign Up</button>
+          </div>
+
+          <div class="user-profile" id="user-profile" style="display: none">
+            <div class="avatar" id="user-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <a href="#" id="desktop-logout-btn" style="display: none; margin-left: 1rem;">
+              <!-- <i class="fas fa-sign-out-alt"></i> Logout -->
+            </a>
+          </div>
+
+          <button class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+      <button class="close-btn">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="mobile-nav-links" id="mobile-nav-links">
+        <a href="landingpage.html"><i class="fas fa-home"></i> Home</a>
+        <a href="#" id="mobile-view-blogs-btn"
+          ><i class="fas fa-book-open"></i> View All Blogs</a
+        >
+        <a href="#" id="mobile-view-bookmarks-btn"
+          ><i class="fas fa-bookmark"></i> Bookmarks</a
+        >
+        <a href="features.html"> <i class="fas fa-star"></i> Features </a>
+        <a href="aboutus.html"> <i class="fas fa-info-circle"></i> About Us </a>
+        <a href="contact.html"> <i class="fas fa-envelope"></i> Contact </a>
+        <!-- Admin Dashboard Link (will be shown only for admins) -->
+        <a
+          href="admin-dashboard.html"
+          id="mobile-admin-dashboard-btn"
+          style="display: none"
+        >
+          <i class="fas fa-tachometer-alt"></i> Admin Dashboard
+        </a>
+        <a href="#" id="mobile-auth-buttons">
+          <div>
+            <button class="btn btn-outline" id="mobile-login-btn">Login</button>
+            <button class="btn btn-primary" id="mobile-signup-btn">
+              Sign Up
+            </button>
+          </div>
+        </a>
+        <div id="mobile-user-profile" style="display: none">
+          <a href="#" id="mobile-logout-btn"
+            ><i class="fas fa-sign-out-alt"></i> Logout</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="admin-form" id="auth-modal">
+      <h2 id="auth-modal-title">Login</h2>
+      <form id="auth-form">
+        <div class="form-group" id="name-group" style="display: none">
+          <label for="auth-name">Name</label>
+          <input type="text" id="auth-name" />
+        </div>
+
+        <div class="form-group">
+          <label for="auth-email">Email</label>
+          <input type="email" id="auth-email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" required />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="auth-submit-btn">
+            Login
+          </button>
+          <button type="button" class="btn btn-outline" id="auth-cancel-btn">
+            Cancel
+          </button>
+        </div>
+
+        <p class="auth-toggle" id="auth-toggle">
+          Don't have an account? <a href="#" id="toggle-auth-mode">Sign up</a>
+        </p>
+      </form>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="container">
+        <h1 class="section-title">Latest Blogs</h1>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <div class="tab active" data-tab="all-blogs">All Blogs</div>
+          <div class="tab" data-tab="bookmarks">Bookmarks</div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+          <i class="fas fa-search search-icon"></i>
+          <input
+            type="text"
+            class="search-bar"
+            id="search-bar"
+            placeholder="Search blogs..."
+          />
+        </div>
+
+        <!-- All Blogs Tab -->
+        <div class="tab-content active" id="all-blogs-tab">
+          <div class="blog-grid" id="blog-container">
+            <!-- Blogs will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Bookmarks Tab -->
+        <div class="tab-content" id="bookmarks-tab">
+          <div class="blog-grid" id="bookmarks-container">
+            <!-- Bookmarked blogs will be loaded here -->
+          </div>
+
+          <div
+            id="no-bookmarks"
+            style="display: none; text-align: center; padding: 2rem"
+          >
+            <i
+              class="fas fa-bookmark"
+              style="font-size: 3rem; color: var(--gray); margin-bottom: 1rem"
+            ></i>
+            <h3>No bookmarks yet</h3>
+            <p>Save your favorite blogs by clicking the bookmark icon</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Blog Detail View -->
+    <div class="blog-detail" id="blog-detail">
+      <div class="container">
+        <div class="detail-header">
+          <button class="detail-close">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <div class="detail-actions" id="detail-actions">
+            <!-- Bookmark action will be shown here -->
+          </div>
+        </div>
+
+        <div class="detail-image" id="detail-image">
+          <!-- Blog image will be loaded here -->
+        </div>
+
+        <h2 class="detail-title" id="detail-title"></h2>
+
+        <div class="detail-meta">
+          <span class="detail-date" id="detail-date"></span>
+          <span class="author" id="detail-author">
+            <!-- Author info will be loaded here -->
+          </span>
+        </div>
+
+        <div class="detail-content" id="detail-content">
+          <!-- Blog content will be loaded here -->
+        </div>
+
+        <!-- Comments Section -->
+        <div class="comments-section" id="comments-section">
+          <!-- Comments will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/blog.js"></script>
+  </body>
+</html>

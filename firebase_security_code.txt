@@ -1,0 +1,103 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return request.auth != null && 
+             exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+
+    // Allow users to read basic user data for comment display
+    function canReadUser(userId) {
+      return request.auth != null && 
+             (request.auth.uid == userId || 
+              exists(/databases/$(database)/documents/users/$(request.auth.uid)));
+    }
+
+    // USERS COLLECTION
+    match /users/{userId} {
+      // Allow reading user data for comment display
+      allow get: if canReadUser(userId);
+      
+      // Allow listing users only for specific queries needed for comments
+      allow list: if request.query.limit != null && 
+                   request.query.limit <= 10 && 
+                   request.auth != null;
+      
+      // Allow new user creation during signup with proper data structure
+      allow create: if request.auth != null &&
+                     request.auth.uid == userId &&
+                     request.resource.data.name is string &&
+                     request.resource.data.email is string &&
+                     request.resource.data.email == request.auth.token.email &&
+                     (!('isAdmin' in request.resource.data) || 
+                      request.resource.data.isAdmin == false);
+      
+      // Users can update their own profile (except isAdmin), admins can update any
+      allow update: if (request.auth.uid == userId && 
+                       !('isAdmin' in request.resource.data)) ||
+                     isAdmin();
+    }
+
+    // COMMENTS COLLECTION
+    match /comments/{comment} {
+      // Anyone can read comments
+      allow read: if true;
+      
+      // Users can create comments with proper structure
+      allow create: if request.auth != null &&
+                    request.resource.data.userId == request.auth.uid &&
+                    request.resource.data.text is string &&
+                    request.resource.data.text.size() >= 1 &&
+                    request.resource.data.text.size() <= 1000 &&
+                    request.resource.data.blogId is string &&
+                    exists(/databases/$(database)/documents/blogs/$(request.resource.data.blogId)) &&
+                    (request.resource.data.createdAt == null || 
+                     request.resource.data.createdAt == request.time);
+      
+      // Users can update their own comments (text only)
+      allow update: if request.auth != null &&
+                    request.auth.uid == resource.data.userId &&
+                    request.resource.data.text is string &&
+                    request.resource.data.text.size() >= 1 &&
+                    request.resource.data.text.size() <= 1000 &&
+                    request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text']);
+      
+      // Users can delete their own comments or admins can delete any
+      allow delete: if (request.auth != null && request.auth.uid == resource.data.userId) || 
+                    isAdmin();
+    }
+
+    // BLOGS COLLECTION
+    match /blogs/{blog} {
+      // Anyone can read blogs
+      allow read: if true;
+      
+      // Only admins can create, update, or delete blogs
+      allow create, update, delete: if isAdmin();
+    }
+
+    // BOOKMARKS COLLECTION
+    match /bookmarks/{bookmark} {
+      // Users can create bookmarks with proper structure
+      allow create: if request.auth != null &&
+                    request.resource.data.userId == request.auth.uid &&
+                    request.resource.data.blogId is string &&
+                    exists(/databases/$(database)/documents/blogs/$(request.resource.data.blogId)) &&
+                    (request.resource.data.createdAt == null || 
+                     request.resource.data.createdAt == request.time);
+      
+      // Users can delete their own bookmarks
+      allow delete: if request.auth != null && 
+                    request.auth.uid == resource.data.userId;
+      
+      // Users can read their own bookmarks
+      allow read: if request.auth != null &&
+                   request.auth.uid == resource.data.userId;
+      
+      // No updates allowed - users should delete and recreate if needed
+      allow update: if false;
+    }
+  }
+}

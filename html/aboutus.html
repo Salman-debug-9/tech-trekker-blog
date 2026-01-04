@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - Tech Trekker</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+    <link rel="stylesheet" href="../css/aboutus.css" />
+  </head>
+  <body>
+    <!-- Header/Navigation -->
+    <header id="header">
+      <div class="container">
+        <nav class="navbar">
+          <a class="logo"> <i class="fas fa-rocket"></i> TECH TREKKER </a>
+
+          <!-- Desktop Navigation -->
+          <div class="desktop-nav">
+            <div class="nav-links">
+              <a href="landingpage.html"><i class="fas fa-home"></i> Home</a>
+              <a href="blog.html"><i class="fas fa-newspaper"></i>View Blogs</a>
+              <a href="features.html"><i class="fas fa-star"></i> Features</a>
+              <a href="aboutus.html" class="active"
+                ><i class="fas fa-info-circle"></i> About Us</a
+              >
+              <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+            </div>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+      <button class="close-btn">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="mobile-nav-links">
+        <a href="landingpage.html"><i class="fas fa-home"></i> Home</a>
+        <a href="blog.html"><i class="fas fa-newspaper"></i> Blogs</a>
+        <a href="features.html"><i class="fas fa-star"></i> Features</a>
+        <a href="aboutus.html" class="active"
+          ><i class="fas fa-info-circle"></i> About Us</a
+        >
+        <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+      </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content animate-on-scroll">
+          <h1>Our Story, Mission, and Values</h1>
+          <p>
+            Tech Trekker was born from a passion for technology and a desire to
+            create a platform where knowledge meets innovation.
+          </p>
+          <div class="hero-buttons">
+            <a href="#our-story" class="btn btn-primary">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="section" id="our-story">
+      <div class="container">
+        <h2 class="section-title">Our Story</h2>
+
+        <div class="about-section animate-on-scroll">
+          <div class="about-image">
+            <img
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+              alt="Our team working together"
+            />
+          </div>
+          <div class="about-content">
+            <h2>From Humble Beginnings</h2>
+            <p>
+              Founded in 2018 by a group of tech enthusiasts, Tech Trekker
+              started as a small blog in a garage. What began as a passion
+              project to share knowledge about emerging technologies quickly
+              grew into a thriving community of like-minded individuals.
+            </p>
+            <p>
+              Our founders, Salman Meer, saw a gap in the market
+              for high-quality, accessible technology content that didn't
+              sacrifice depth for simplicity. They assembled a team of expert
+              writers and developers to create content that bridges the gap
+              between complex technical concepts and practical applications.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-section animate-on-scroll reverse">
+          <div class="about-image">
+            <img
+              src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+              alt="Our growth journey"
+            />
+          </div>
+          <div class="about-content">
+            <h2>Rapid Growth & Innovation</h2>
+            <p>
+              By 2020, Tech Trekker had grown to serve over 100,000 monthly
+              readers. We expanded our team to include industry experts from
+              various technology sectors, ensuring our content remains at the
+              cutting edge of innovation.
+            </p>
+            <p>
+              Our platform evolved to include interactive features, community
+              discussions, and personalized content recommendations, making Tech
+              Trekker more than just a blog - it's a comprehensive technology
+              learning ecosystem.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Mission Section -->
+    <section class="section" style="background-color: #f5f7ff">
+      <div class="container">
+        <h2 class="section-title">Our Mission</h2>
+
+        <div class="about-section animate-on-scroll">
+          <div class="about-image">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+              alt="Our mission"
+            />
+          </div>
+          <div class="about-content">
+            <h2>Democratizing Technology Knowledge</h2>
+            <p>
+              At Tech Trekker, we believe that technology knowledge should be
+              accessible to everyone, regardless of their background or
+              experience level. Our mission is to break down complex
+              technological concepts into digestible, actionable insights.
+            </p>
+            <p>We're committed to:</p>
+            <ul
+              style="
+                margin-left: 1.5rem;
+                margin-bottom: 1.5rem;
+                color: var(--gray);
+              "
+            >
+              <li>
+                Providing high-quality, accurate, and up-to-date technology
+                content
+              </li>
+              <li>
+                Creating an inclusive community where everyone can learn and
+                grow
+              </li>
+              <li>Bridging the gap between theory and practical application</li>
+              <li>
+                Supporting the next generation of technology professionals
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Team Section -->
+    <section class="section team-section">
+      <div class="container">
+        <h2 class="section-title">Founder</h2>
+        <p
+          class="text-center"
+          style="
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+          "
+        >
+          Our diverse team of technology experts, writers, and developers are
+          passionate about sharing knowledge and building community.
+        </p>
+
+        <div class="team-grid">
+          <div class="team-card animate-on-scroll">
+            <div class="team-avatar">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpksu6S3Rc6c62Ce5RmC5DGRK9Bu3Q4Nal0A&s"
+                alt="Alex Johnson"
+              />
+            </div>
+            <h3>Salman Meer</h3>
+            <p class="position">CEO & Co-Founder</p>
+            <p>
+              Former software engineer with 10+ years experience in AI and cloud
+              computing.
+            </p>
+            <div class="team-social">
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Values Section -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Our Values</h2>
+        <p class="text-center" style="max-width: 800px; margin: 0 auto 3rem">
+          These core principles guide everything we do at Tech Trekker, from
+          content creation to community building.
+        </p>
+
+        <div class="values-grid">
+          <div class="value-card animate-on-scroll">
+            <div class="value-icon">
+              <i class="fas fa-lightbulb"></i>
+            </div>
+            <h3>Innovation</h3>
+            <p>
+              We constantly explore new technologies and approaches to deliver
+              the most relevant and forward-thinking content.
+            </p>
+          </div>
+
+          <div class="value-card animate-on-scroll">
+            <div class="value-icon">
+              <i class="fas fa-hand-holding-heart"></i>
+            </div>
+            <h3>Integrity</h3>
+            <p>
+              We maintain the highest standards of accuracy and transparency in
+              all our content and recommendations.
+            </p>
+          </div>
+
+          <div class="value-card animate-on-scroll">
+            <div class="value-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3>Community</h3>
+            <p>
+              We believe technology is best learned and applied in collaboration
+              with others who share your passion.
+            </p>
+          </div>
+
+          <div class="value-card animate-on-scroll">
+            <div class="value-icon">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3>Education</h3>
+            <p>
+              We're committed to lifelong learning and making technology
+              education accessible to all.
+            </p>
+          </div>
+
+          <div class="value-card animate-on-scroll">
+            <div class="value-icon">
+              <i class="fas fa-globe"></i>
+            </div>
+            <h3>Impact</h3>
+            <p>
+              We measure our success by the positive impact our content has on
+              our readers' lives and careers.
+            </p>
+          </div>
+
+          <div class="value-card animate-on-scroll">
+            <div class="value-icon">
+              <i class="fas fa-laugh"></i>
+            </div>
+            <h3>Fun</h3>
+            <p>
+              We believe learning technology should be engaging, exciting, and
+              yes - even fun!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="section" style="background-color: #f5f7ff">
+      <div class="container">
+        <h2 class="section-title">Our Journey</h2>
+
+        <div class="timeline">
+          <div class="timeline-item animate-on-scroll">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">June 2018</div>
+              <h3>Founded</h3>
+              <p>
+                Tech Trekker was launched as a weekend project by Salman,
+                publishing their first article about blockchain technology.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item animate-on-scroll">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">September 2019</div>
+              <h3>10,000 Subscribers</h3>
+              <p>
+                Reached our first major milestone of 10,000 email subscribers
+                and launched our community forum.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item animate-on-scroll">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">March 2020</div>
+              <h3>Platform Redesign</h3>
+              <p>
+                Launched our completely redesigned platform with personalized
+                recommendations and interactive learning tools.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item animate-on-scroll">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">November 2020</div>
+              <h3>100,000 Readers</h3>
+              <p>
+                Celebrated serving over 100,000 monthly readers with content in
+                5 different technology domains.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item animate-on-scroll">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">Present Day</div>
+              <h3>Continuing the Journey</h3>
+              <p>
+                We're constantly innovating and expanding our offerings to
+                better serve our growing community of tech enthusiasts.
+              </p>
+            </div>
+          </div>
+
+          <!-- <div class="timeline-item animate-on-scroll">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-date">Present Day</div>
+              <h3>Continuing the Journey</h3>
+              <p>
+                We're constantly innovating and expanding our offerings to
+                better serve our growing community of tech enthusiasts.
+              </p>
+            </div>
+          </div> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta">
+      <div class="container">
+        <h2 class="section-title">Join Our Tech Community</h2>
+        <p>
+          Become part of a growing network of technology professionals and
+          enthusiasts who are shaping the future.
+        </p>
+        <div class="cta-buttons">
+          <a href="landingpage.html" class="btn btn-primary">Get Started</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="section">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>Product</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Features</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Pricing</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Platforms</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> API</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Company</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> About Us</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Careers</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Blog</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Press</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Support</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="#"
+                  ><i class="fas fa-chevron-right"></i> Documentation</a
+                >
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Community</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Status</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Legal</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="#"
+                  ><i class="fas fa-chevron-right"></i> Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a href="#"
+                  ><i class="fas fa-chevron-right"></i> Terms of Service</a
+                >
+              </li>
+              <li>
+                <a href="#"
+                  ><i class="fas fa-chevron-right"></i> Cookie Policy</a
+                >
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> GDPR</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="social-links">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+          </div>
+          <p>&copy; 2023 Tech Trekker. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../js/aboutus.js"></script>
+  </body>
+</html>

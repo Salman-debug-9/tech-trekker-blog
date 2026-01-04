@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Trekker - Premium Technology Blog Platform</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+    <link rel="stylesheet" href="../css/landingpage.css" />
+  </head>
+  <body>
+    <!-- Header/Navigation -->
+    <header id="header">
+      <div class="container">
+        <nav class="navbar">
+          <a href="#" class="logo">
+            <i class="fas fa-rocket"></i> TECH TREKKER
+          </a>
+
+          <!-- Desktop Navigation -->
+          <div class="desktop-nav">
+            <div class="nav-links">
+              <a href="landingpage.html"> <i class="fas fa-home"></i> Home </a>
+              <a href="blog.html" class="blog-link">
+                <i class="fas fa-newspaper"></i> Blogs
+              </a>
+              <a href="features.html"> <i class="fas fa-star"></i> Features </a>
+              <a href="aboutus.html">
+                <i class="fas fa-info-circle"></i> About Us
+              </a>
+              <a href="contact.html">
+                <i class="fas fa-envelope"></i> Contact
+              </a>
+            </div>
+            <div class="auth-buttons">
+              <button class="btn btn-outline login-btn">Login</button>
+              <button class="btn btn-primary signup-btn">Sign up</button>
+              <div class="user-profile" style="display: none">
+                <div class="user-avatar">U</div>
+                <div class="user-dropdown">
+                  <a
+                    href="admin-dashboard.html"
+                    id="admin-dashboard-btn"
+                    style="display: none"
+                    >Admin Dashboard</a
+                  >
+                  <a href="#" class="logout-btn">Logout</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+      <button class="close-btn">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="mobile-nav-links">
+        <a href="landingpage.html"> <i class="fas fa-home"></i> Home </a>
+        <a href="blog.html" class="blog-link">
+          <i class="fas fa-newspaper"></i>View Blogs
+        </a>
+        <a href="features.html"> <i class="fas fa-star"></i> Features </a>
+        <a href="aboutus.html"> <i class="fas fa-info-circle"></i> About Us </a>
+        <a href="contact.html"> <i class="fas fa-envelope"></i> Contact </a>
+      </div>
+
+      <div class="mobile-auth-buttons">
+        <button class="btn btn-outline login-btn">Login</button>
+        <button class="btn btn-primary signup-btn">Sign up</button>
+      </div>
+
+      <div class="mobile-user-profile" style="display: none">
+        <div class="user-avatar">U</div>
+        <div class="user-name">User</div>
+        <div class="mobile-user-links">
+          <a
+            href="admin-dashboard.html"
+            id="admin-dashboard-btn-mobile"
+            style="display: none"
+            >Admin Dashboard</a
+          >
+          <a href="#" class="logout-btn">Logout</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Login Modal -->
+    <div class="modal login-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Login to Tech Trekker</h3>
+        <button class="modal-close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input
+            type="email"
+            id="login-email"
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input
+            type="password"
+            id="login-password"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-primary form-submit">Login</button>
+        <div class="form-footer">
+          Don't have an account? <a href="#" class="show-signup">Sign up</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal signup-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Create an Account</h3>
+        <button class="modal-close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <form id="signup-form">
+        <div class="form-group">
+          <label for="signup-name">Full Name</label>
+          <input
+            type="text"
+            id="signup-name"
+            placeholder="Enter your full name"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="signup-email">Email</label>
+          <input
+            type="email"
+            id="signup-email"
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input
+            type="password"
+            id="signup-password"
+            placeholder="Create a password"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-primary form-submit">
+          Sign Up
+        </button>
+        <div class="form-footer">
+          Already have an account? <a href="#" class="show-login">Login</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Blog Access Modal -->
+    <div class="modal blog-access-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Access Restricted</h3>
+        <button class="modal-close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>
+          You need to be logged in to read our blogs. Please login or sign up to
+          continue.
+        </p>
+        <div style="display: flex; gap: 1rem; margin-top: 2rem">
+          <button class="btn btn-primary show-login" style="flex: 1">
+            Login
+          </button>
+          <button class="btn btn-outline show-signup" style="flex: 1">
+            Sign Up
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Explore the Future of Technology</h1>
+          <p>
+            All the latest tech news, insights, and trends in one place. Join
+            our community of tech enthusiasts and stay ahead of the curve.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary blog-link">Start Reading</button>
+            <a href="#pop"><button class="btn btn-outline">Learn More</button></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Blogs -->
+    <section class="section popular-blogs" id="pop">
+      <div class="container">
+        <h2 class="section-title">Popular Blogs</h2>
+
+        <div class="blog-grid">
+          <div class="blog-card">
+            <div class="blog-image">
+              <img
+                src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=765&q=80"
+                alt="AI Technology"
+              />
+            </div>
+            <div class="blog-content">
+              <h3>The Revolutionary Impact of AI in 2023</h3>
+              <p>
+                Discover how artificial intelligence is transforming industries
+                from healthcare to finance, and what it means for the future of
+                work.
+              </p>
+              <div class="blog-meta">
+                <div class="author">
+                  <div class="author-avatar">
+                    <!-- <img
+                      src="https://randomuser.me/api/portraits/women/43.jpg"
+                      alt="Author"
+                    /> -->
+                  </div>
+                  <!-- <span>Sarah Johnson</span> -->
+                </div>
+                <!-- <div class="read-time">
+                                <i class="far fa-clock"></i>
+                                <span>8 min read</span>
+                            </div> -->
+              </div>
+            </div>
+          </div>
+
+          <div class="blog-card">
+            <div class="blog-image">
+              <img
+                src="https://images.unsplash.com/photo-1639762681057-408e52192e55?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80"
+                alt="Web3"
+              />
+            </div>
+            <div class="blog-content">
+              <h3>Web3: The Decentralized Internet Revolution</h3>
+              <p>
+                Explore how blockchain technology is creating a new paradigm for
+                online interactions, ownership, and digital economies.
+              </p>
+              <div class="blog-meta">
+                <div class="author">
+                  <div class="author-avatar">
+                    <!-- <img
+                      src="https://randomuser.me/api/portraits/men/32.jpg"
+                      alt="Author"
+                    /> -->
+                  </div>
+                  <!-- <span>Michael Chen</span> -->
+                </div>
+                <!-- <div class="read-time">
+                                <i class="far fa-clock"></i>
+                                <span>12 min read</span>
+                            </div> -->
+              </div>
+            </div>
+          </div>
+
+          <div class="blog-card">
+            <div class="blog-image">
+              <img
+                src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1632&q=80"
+                alt="Cybersecurity"
+              />
+            </div>
+            <div class="blog-content">
+              <h3>Essential Cybersecurity Practices for Developers</h3>
+              <p>
+                Learn the critical security measures every developer should
+                implement to protect their applications and users.
+              </p>
+              <div class="blog-meta">
+                <div class="author">
+                  <div class="author-avatar">
+                    <!-- <img
+                      src="https://randomuser.me/api/portraits/women/65.jpg"
+                      alt="Author"
+                    /> -->
+                  </div>
+                  <!-- <span>Emma Rodriguez</span> -->
+                </div>
+                <!-- <div class="read-time">
+                                <i class="far fa-clock"></i>
+                                <span>10 min read</span>
+                            </div> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder's Story -->
+    <section class="section founder-story">
+      <div class="container">
+        <div class="founder-content">
+          <h2>Why I Started Tech Trekker</h2>
+          <p>
+            My name is Salman Meer and I am the founder of Tech Trekker. What
+            began as a personal blog to share my passion for technology has
+            grown into a platform with thousands of readers worldwide. I created
+            Tech Trekker to democratize tech knowledge and make cutting-edge
+            information accessible to everyone, not just industry insiders.
+          </p>
+          <p>
+            Our mission is to bridge the gap between complex technological
+            concepts and practical, real-world applications. Whether you're a
+            seasoned developer or just tech-curious, we're here to guide you
+            through the ever-evolving digital landscape.
+          </p>
+          <div class="founder-meta">
+            <div class="founder-avatar">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpksu6S3Rc6c62Ce5RmC5DGRK9Bu3Q4Nal0A&s"
+                alt="Founder"
+              />
+            </div>
+            <div>
+              <h4>Salman Meer</h4>
+              <p>Founder & CEO</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Blogs -->
+    <section class="section featured-blogs">
+      <div class="container">
+        <div class="featured-header">
+          <h2 class="section-title">Featured Blogs</h2>
+          <a href="#" class="view-all blog-link">
+            View All
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="blog-grid">
+          <div class="blog-card">
+            <div class="blog-image">
+              <img
+                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                alt="Data Science"
+              />
+            </div>
+            <div class="blog-content">
+              <h3>Data Science Trends to Watch in 2023</h3>
+              <p>
+                From automated machine learning to ethical AI, discover the key
+                trends shaping the future of data science.
+              </p>
+              <div class="blog-meta">
+                <div class="author">
+                  <div class="author-avatar">
+                    <!-- <img
+                      src="https://randomuser.me/api/portraits/men/22.jpg"
+                      alt="Author"
+                    /> -->
+                  </div>
+                  <!-- <span>David Kim</span> -->
+                </div>
+                <!-- <div class="read-time">
+                                <i class="far fa-clock"></i>
+                                <span>7 min read</span>
+                            </div> -->
+              </div>
+            </div>
+          </div>
+
+          <div class="blog-card">
+            <div class="blog-image">
+              <img
+                src="https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80"
+                alt="DevOps"
+              />
+            </div>
+            <div class="blog-content">
+              <h3>Modern DevOps Practices for Agile Teams</h3>
+              <p>
+                Learn how leading tech companies are implementing DevOps to
+                accelerate delivery while maintaining quality.
+              </p>
+              <div class="blog-meta">
+                <div class="author">
+                  <div class="author-avatar">
+                    <!-- <img
+                      src="https://randomuser.me/api/portraits/women/33.jpg"
+                      alt="Author"
+                    /> -->
+                  </div>
+                  <!-- <span>Priya Patel</span> -->
+                </div>
+                <!-- <div class="read-time">
+                                <i class="far fa-clock"></i>
+                                <span>9 min read</span>
+                            </div> -->
+              </div>
+            </div>
+          </div>
+
+          <div class="blog-card">
+            <div class="blog-image">
+              <img
+                src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
+                alt="IoT"
+              />
+            </div>
+            <div class="blog-content">
+              <h3>The Internet of Things: Connecting Our World</h3>
+              <p>
+                How IoT is transforming industries from manufacturing to
+                healthcare, and what developers need to know.
+              </p>
+              <div class="blog-meta">
+                <div class="author">
+                  <div class="author-avatar">
+                    <!-- <img
+                      src="https://randomuser.me/api/portraits/men/45.jpg"
+                      alt="Author"
+                    /> -->
+                  </div>
+                  <!-- <span>James Wilson</span> -->
+                </div>
+                <!-- <div class="read-time">
+                                <i class="far fa-clock"></i>
+                                <span>11 min read</span>
+                            </div> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section newsletter">
+      <div class="container">
+        <div class="newsletter-content">
+          <h2>You Are In The Right Place</h2>
+          <p>
+            Join thousands of tech professionals who stay ahead with our curated
+            content. Get the latest posts delivered straight to your inbox.
+          </p>
+
+          <div class="partners">
+            <div class="partner-logo">Google</div>
+            <div class="partner-logo">Microsoft</div>
+            <div class="partner-logo">Apple</div>
+            <div class="partner-logo">Amazon</div>
+            <div class="partner-logo">Tesla</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="section">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>Product</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Features</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Pricing</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Platforms</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> API</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Company</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> About Us</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Careers</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Blog</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Press</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Support</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="#"
+                  ><i class="fas fa-chevron-right"></i> Documentation</a
+                >
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Community</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Status</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Legal</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="#"
+                  ><i class="fas fa-chevron-right"></i> Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a href="#"
+                  ><i class="fas fa-chevron-right"></i> Terms of Service</a
+                >
+              </li>
+              <li>
+                <a href="#"
+                  ><i class="fas fa-chevron-right"></i> Cookie Policy</a
+                >
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> GDPR</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="social-links">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+          </div>
+          <p>&copy; 2023 Tech Trekker. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Robot -->
+    <div class="robot" id="floating-robot">
+      <i class="fas fa-robot"></i>
+    </div>
+
+    <script src="../js/landingpage.js"></script>
+  </body>
+</html>

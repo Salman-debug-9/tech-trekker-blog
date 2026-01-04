@@ -1,0 +1,23 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+
+# Node modules (if any)
+node_modules/
+
+# Firebase
+.firebase/
+fire-debug.log*
+firebase-debug.log*
+firestore-debug.log*
+
+# Sensitive files
+admin/admin-entry.txt
+.env
+.env.local
+.env.*.local

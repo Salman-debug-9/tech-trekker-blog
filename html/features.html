@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Trekker - Features</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+    <link rel="stylesheet" href="../css/features.css" />
+  </head>
+  <body>
+    <!-- Header/Navigation -->
+    <header id="header">
+      <div class="container">
+        <nav class="navbar">
+          <a class="logo"> <i class="fas fa-rocket"></i> TECH TREKKER </a>
+
+          <!-- Desktop Navigation -->
+          <div class="desktop-nav">
+            <div class="nav-links">
+              <a href="landingpage.html"><i class="fas fa-home"></i> Home</a>
+              <a href="blog.html"><i class="fas fa-newspaper"></i>View Blogs</a>
+              <a href="features.html" class="active"
+                ><i class="fas fa-star"></i> Features</a
+              >
+              <a href="aboutus.html" class="active"
+                ><i class="fas fa-info-circle"></i> About Us</a
+              >
+              <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+            </div>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+      <button class="close-btn">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="mobile-nav-links">
+        <a href="landingpage.html"><i class="fas fa-home"></i> Home</a>
+        <a href="blog.html"><i class="fas fa-newspaper"></i> Blogs</a>
+        <a href="features.html" class="active"
+          ><i class="fas fa-star"></i> Features</a
+        >
+        <a href="aboutus.html" class="active"
+          ><i class="fas fa-info-circle"></i> About Us</a
+        >
+        <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+      </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content animate-on-scroll">
+          <h1>Powerful Features for Tech Enthusiasts</h1>
+          <p>
+            Discover all the tools and capabilities that make Tech Trekker the
+            premier platform for technology content and community.
+          </p>
+          <div class="hero-buttons">
+            <a href="#features" class="btn btn-primary">Explore Features</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <h2 class="section-title">Key Features</h2>
+        <p class="text-center">
+          Tech Trekker offers a comprehensive suite of features designed to
+          enhance your technology reading experience.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon">
+              <i class="fas fa-newspaper"></i>
+            </div>
+            <h3>Premium Content</h3>
+            <p>
+              Access high-quality, in-depth articles written by industry experts
+              and technology enthusiasts.
+            </p>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon">
+              <i class="fas fa-bookmark"></i>
+            </div>
+            <h3>Bookmarking</h3>
+            <p>
+              Save your favorite articles to read later and organize them in
+              personalized collections.
+            </p>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon">
+              <i class="fas fa-comments"></i>
+            </div>
+            <h3>Community Discussions</h3>
+            <p>
+              Engage with other readers and authors through comments and
+              discussions on each article.
+            </p>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon">
+              <i class="fas fa-search"></i>
+            </div>
+            <h3>Advanced Search</h3>
+            <p>
+              Find exactly what you're looking for with our powerful search and
+              filtering options.
+            </p>
+          </div>
+
+          <div class="feature-card animate-on-scroll">
+            <div class="feature-icon">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3>Mobile Optimized</h3>
+            <p>
+              Enjoy a seamless reading experience on any device, anywhere,
+              anytime.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+      <div class="container">
+        <h2 class="section-title">What Our Readers Say</h2>
+
+        <div class="testimonial-grid">
+          <div class="testimonial-card animate-on-scroll">
+            <div class="testimonial-content">
+              Tech Trekker has become my go-to source for staying updated on the
+              latest in technology. The quality of content is unmatched.
+            </div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">
+                <img
+                  src="https://randomuser.me/api/portraits/women/44.jpg"
+                  alt="Sarah Johnson"
+                />
+              </div>
+              <div class="author-info">
+                <h4>Sarah Johnson</h4>
+                <p>Software Developer</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card animate-on-scroll">
+            <div class="testimonial-content">
+              The community discussions on Tech Trekker have helped me solve
+              complex problems and learn from experts in the field.
+            </div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">
+                <img
+                  src="https://randomuser.me/api/portraits/men/32.jpg"
+                  alt="Michael Chen"
+                />
+              </div>
+              <div class="author-info">
+                <h4>Michael Chen</h4>
+                <p>CTO, Tech Startup</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card animate-on-scroll">
+            <div class="testimonial-content">
+              As an educator, I appreciate how Tech Trekker makes complex topics
+              accessible without sacrificing depth.
+            </div>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">
+                <img
+                  src="https://randomuser.me/api/portraits/women/68.jpg"
+                  alt="Dr. Priya Patel"
+                />
+              </div>
+              <div class="author-info">
+                <h4>Dr. Priya Patel</h4>
+                <p>Computer Science Professor</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+
+        <div class="faq-container">
+          <div class="faq-item animate-on-scroll">
+            <div class="faq-question">
+              <span>What types of content does Tech Trekker offer?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Tech Trekker provides a wide range of technology-related content
+                including in-depth tutorials, industry news, product reviews,
+                coding best practices, emerging technology trends, and expert
+                interviews. Our content covers web development, mobile apps, AI,
+                cybersecurity, cloud computing, and more.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item animate-on-scroll">
+            <div class="faq-question">
+              <span>How often is new content published?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                We publish new content daily, with at least 5-7 new articles
+                each week. Premium subscribers get early access to all new
+                content, while free members get access to a selection of
+                articles.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item animate-on-scroll">
+            <div class="faq-question">
+              <span>How can I contribute content to Tech Trekker?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                We welcome contributions from technology professionals and
+                enthusiasts. Please visit our "Write for Us" page to review our
+                submission guidelines and pitch your article ideas to our
+                editorial team.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta">
+      <div class="container">
+        <h2 class="section-title">Ready to Explore Tech Trekker?</h2>
+        <p>
+          Join thousands of tech enthusiasts who are already benefiting from our
+          premium technology content and community.
+        </p>
+        <div class="cta-buttons">
+          <a href="#features" class="btn btn-outline">Learn More</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="section">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>Product</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Features</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Pricing</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Platforms</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> API</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Company</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> About Us</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Careers</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Blog</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Press</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Support</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="#"
+                  ><i class="fas fa-chevron-right"></i> Documentation</a
+                >
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Community</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a>
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> Status</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Legal</h3>
+            <ul class="footer-links">
+              <li>
+                <a href="#"
+                  ><i class="fas fa-chevron-right"></i> Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a href="#"
+                  ><i class="fas fa-chevron-right"></i> Terms of Service</a
+                >
+              </li>
+              <li>
+                <a href="#"
+                  ><i class="fas fa-chevron-right"></i> Cookie Policy</a
+                >
+              </li>
+              <li>
+                <a href="#"><i class="fas fa-chevron-right"></i> GDPR</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="social-links">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+          </div>
+          <p>&copy; 2023 Tech Trekker. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../js/features.js"></script>
+  </body>
+</html>
